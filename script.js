@@ -269,6 +269,15 @@ function getWebsiteClass(website) {
   return "";
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 function renderProspects(prospects, city, type) {
   const body = document.querySelector("#results-body");
   const rows = prospects
@@ -277,14 +286,14 @@ function renderProspects(prospects, city, type) {
       return `
         <tr>
           <td>
-            <span class="business-name">${prospect.businessName}</span>
+            <span class="business-name">${escapeHtml(prospect.businessName)}</span>
             <span class="score-pill">Score ${prospect.score}/100</span>
           </td>
-          <td>${prospect.address}</td>
-          <td>${prospect.phone}</td>
-          <td>${prospect.email}</td>
-          <td class="${websiteClass}">${prospect.website}</td>
-          <td>${prospect.reason}</td>
+          <td>${escapeHtml(prospect.address)}</td>
+          <td>${escapeHtml(prospect.phone)}</td>
+          <td>${escapeHtml(prospect.email)}</td>
+          <td class="${websiteClass}">${escapeHtml(prospect.website)}</td>
+          <td>${escapeHtml(prospect.reason)}</td>
         </tr>
       `;
     })
@@ -314,8 +323,8 @@ function renderPriorityTargets(prospects) {
     .map(
       (prospect) => `
         <li>
-          <strong>${prospect.businessName}</strong>
-          <p>Call first, reference ${prospect.websiteStatus.toLowerCase()} and offer a quick local visibility audit. ${prospect.reason}</p>
+          <strong>${escapeHtml(prospect.businessName)}</strong>
+          <p>${escapeHtml(`Call first, reference ${prospect.websiteStatus.toLowerCase()} and offer a quick local visibility audit. ${prospect.reason}`)}</p>
         </li>
       `
     )
