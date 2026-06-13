@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Prospect Finder</title>
+    <meta
+      name="description"
+      content="Find underserved small businesses that are strong prospects for web design, digital marketing, and online presence services."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="logo" href="#top" aria-label="Local Prospect Finder home">
+          <span class="logo-mark">LP</span>
+          <span>Local Prospect Finder</span>
+        </a>
+        <div class="nav-links">
+          <a href="#finder">Finder</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#integrations">Integrations</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow">B2B prospecting for local service providers</p>
+          <h1>Find small businesses that need a better online presence.</h1>
+          <p class="hero-text">
+            Enter a city and business category to generate a prioritized prospect report for
+            web design, SEO, listings cleanup, and digital marketing outreach.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#finder">Start a search</a>
+            <a class="button secondary" href="#sample-output">View sample output</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Prospecting score summary">
+          <div class="score-ring">
+            <span>92</span>
+            <small>Lead score</small>
+          </div>
+          <ul class="signal-list">
+            <li><strong>No website</strong><span>High intent opportunity</span></li>
+            <li><strong>7 reviews</strong><span>Low social proof</span></li>
+            <li><strong>Missing hours</strong><span>Incomplete listing</span></li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="finder" class="section finder-section">
+        <div class="section-heading">
+          <p class="eyebrow">Lead finder</p>
+          <h2>Generate a prospecting report</h2>
+          <p>
+            This prototype uses a local scoring engine and generated directory-style signals.
+            Production deployments can connect approved data providers such as Google Places,
+            Apple Business Connect exports, Yelp Fusion, or a custom enrichment API.
+          </p>
+        </div>
+
+        <form id="prospect-form" class="finder-form">
+          <label>
+            <span>City / Location</span>
+            <input
+              id="city"
+              name="city"
+              type="text"
+              value="Phoenix, AZ"
+              placeholder="Example: Phoenix, AZ"
+              required
+            >
+          </label>
+          <label>
+            <span>Business type</span>
+            <input
+              id="businessType"
+              name="businessType"
+              type="text"
+              value="auto repair shops"
+              placeholder="Example: plumbers, salons, auto repair"
+              required
+            >
+          </label>
+          <label>
+            <span>Result count</span>
+            <select id="resultCount" name="resultCount">
+              <option value="15">15 businesses</option>
+              <option value="20" selected>20 businesses</option>
+            </select>
+          </label>
+          <button class="button primary form-button" type="submit">Generate prospects</button>
+        </form>
+
+        <div class="metrics-grid" aria-label="Report metrics">
+          <article>
+            <span id="metric-count">20</span>
+            <p>Prospects found</p>
+          </article>
+          <article>
+            <span id="metric-no-website">8</span>
+            <p>No website listed</p>
+          </article>
+          <article>
+            <span id="metric-outdated">9</span>
+            <p>Broken or outdated sites</p>
+          </article>
+          <article>
+            <span id="metric-calls">14</span>
+            <p>Cold-call recommended</p>
+          </article>
+        </div>
+
+        <div id="sample-output" class="results-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Sorted by prospect quality</p>
+              <h3 id="report-title">Phoenix, AZ auto repair shop prospects</h3>
+            </div>
+            <button id="export-csv" class="button secondary" type="button">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business Name</th>
+                  <th>Address</th>
+                  <th>Phone Number</th>
+                  <th>Email</th>
+                  <th>Website</th>
+                  <th>Why They're a Good Prospect</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="priority-card" aria-labelledby="priority-title">
+          <div>
+            <p class="eyebrow">Outreach plan</p>
+            <h3 id="priority-title">Top 5 Priority Targets</h3>
+          </div>
+          <ol id="priority-list"></ol>
+        </aside>
+      </section>
+
+      <section id="how-it-works" class="section feature-grid">
+        <article>
+          <span class="feature-icon">1</span>
+          <h3>Collect listing signals</h3>
+          <p>
+            Pull website, phone, hours, review count, social links, and profile completeness
+            from approved business directory sources.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon">2</span>
+          <h3>Score opportunity</h3>
+          <p>
+            Rank prospects higher when they have no website, broken pages, outdated design,
+            low reviews, missing hours, or no public email.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon">3</span>
+          <h3>Create outreach hooks</h3>
+          <p>
+            Turn weak online-presence signals into one-sentence pitch hooks that sales reps
+            can use for calls, emails, or direct mail.
+          </p>
+        </article>
+      </section>
+
+      <section id="integrations" class="section integration-section">
+        <div>
+          <p class="eyebrow">Production path</p>
+          <h2>Ready for live directory data</h2>
+          <p>
+            The current app is a front-end MVP. To perform live searches, add a backend service
+            that calls licensed APIs, normalizes listings, fetches website metadata, and returns
+            the scored results to this interface.
+          </p>
+        </div>
+        <ul class="integration-list">
+          <li>Google Places API or a compliant local-business data vendor</li>
+          <li>Website health checks for broken, parked, or placeholder pages</li>
+          <li>Email discovery from public contact pages and verified enrichment sources</li>
+          <li>CRM export for HubSpot, Salesforce, Pipedrive, or CSV workflows</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built for local prospecting teams selling web design, SEO, and digital marketing.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
